@@ -1,0 +1,303 @@
+/* ============================================
+   自定义美化样式（参考 poetize.cn / mrzym.top 风格）
+   配色主题：日落橙红渐变，与首屏背景图呼应
+   ============================================ */
+
+/* ---------- 全局 ---------- */
+
+::selection {
+  background: rgba(255, 126, 95, 0.35);
+  color: var(--font-color);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffb347, #ff6b6b);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 顶部阅读进度条（由 main.js 控制宽度） */
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  z-index: 9999;
+  background: linear-gradient(90deg, #ffb347, #ff6b6b, #b06ab3);
+  box-shadow: 0 0 8px rgba(255, 107, 107, 0.5);
+  transition: width 0.08s linear;
+}
+
+/* ---------- 首屏横幅 ---------- */
+
+#page-header {
+  position: relative;
+}
+
+/* 粒子画布（由 particles.js 创建） */
+#particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#site-info {
+  position: relative;
+  z-index: 2;
+}
+
+/* 大标题：日落渐变文字 */
+#site-title {
+  background: linear-gradient(120deg, #ffd27d, #ff9a56 40%, #ff6b6b 75%, #b06ab3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-shadow: none;
+  letter-spacing: 0.05em;
+}
+
+#site-subtitle {
+  letter-spacing: 0.12em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* 横幅统计 chip（文章 / 分类 / 标签，由 main.js 生成） */
+.site-info-stats {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.site-info-stats .stat-chip {
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.site-info-stats .stat-chip b {
+  color: #ffd27d;
+  margin: 0 2px;
+}
+
+/* ---------- 欢迎弹幕（由 danmaku.js 生成） ---------- */
+
+#danmaku-container {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 190px;
+  bottom: 42%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.danmaku-item {
+  position: absolute;
+  white-space: nowrap;
+  will-change: transform;
+  animation-name: danmaku-move;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+@keyframes danmaku-move {
+  from {
+    transform: translateX(105vw);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+}
+
+/* ---------- 导航栏 ---------- */
+
+#nav .site-name {
+  background: linear-gradient(120deg, #ffb347, #ff6b6b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#nav .menus_items .menus_item > a {
+  position: relative;
+}
+#nav .menus_items .menus_item > a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ffb347, #ff6b6b);
+  transition: all 0.3s;
+  transform: translateX(-50%);
+}
+#nav .menus_items .menus_item > a:hover::after {
+  width: 70%;
+}
+
+/* ---------- 文章卡片 ---------- */
+
+#recent-posts .recent-post-item {
+  border-radius: 16px;
+  border: 1px solid var(--card-border, transparent);
+  box-shadow: 0 2px 12px rgba(80, 80, 120, 0.08);
+  transition: transform 0.35s cubic-bezier(0.2, 0.6, 0.2, 1), box-shadow 0.35s,
+    border-color 0.35s;
+}
+#recent-posts .recent-post-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(255, 126, 95, 0.18);
+  border-color: rgba(255, 126, 95, 0.4);
+}
+
+.recent-post-item .post_cover {
+  overflow: hidden;
+}
+.recent-post-item .post_cover .post-bg {
+  transition: transform 0.6s ease;
+}
+.recent-post-item:hover .post_cover .post-bg {
+  transform: scale(1.06);
+}
+
+.recent-post-info .article-title {
+  transition: color 0.3s;
+}
+.recent-post-item:hover .article-title {
+  color: #ff7e5f;
+}
+
+.article-meta-wrap {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* 置顶图标 */
+.article-title .sticky {
+  color: #ff7e5f;
+  transform: rotate(-20deg);
+  margin-right: 6px;
+}
+
+/* 阅读全文按钮（由 main.js 生成） */
+.btn-read-more {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #ff7e5f;
+  border: 1px solid rgba(255, 126, 95, 0.5);
+  background: linear-gradient(120deg, rgba(255, 179, 71, 0.08), rgba(255, 107, 107, 0.08));
+  transition: all 0.3s;
+}
+.btn-read-more:hover {
+  color: #fff;
+  background: linear-gradient(120deg, #ffb347, #ff6b6b);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.35);
+}
+[data-theme='dark'] .btn-read-more {
+  color: #ff9a76;
+}
+
+/* ---------- 侧边栏 ---------- */
+
+.card-widget {
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(80, 80, 120, 0.08);
+}
+
+.card-webinfo .webinfo-item .item-name {
+  font-weight: 500;
+}
+.card-webinfo .webinfo-item .item-count {
+  color: #ff7e5f;
+  font-weight: 700;
+}
+
+/* 标签云药丸样式 */
+.card-tag-cloud a,
+.tag-cloud-list a {
+  display: inline-block;
+  padding: 3px 12px;
+  margin: 4px 4px;
+  border-radius: 999px;
+  background: var(--secondbg, rgba(120, 120, 120, 0.08));
+  border: 1px solid transparent;
+  transition: all 0.3s;
+}
+.card-tag-cloud a:hover,
+.tag-cloud-list a:hover {
+  color: #ff7e5f;
+  border-color: rgba(255, 126, 95, 0.45);
+  background: transparent;
+}
+
+/* ---------- 分页 ---------- */
+
+.pagination .page-number {
+  border-radius: 999px;
+  margin: 0 3px;
+  transition: all 0.3s;
+}
+.pagination .page-number.current {
+  background: linear-gradient(120deg, #ffb347, #ff6b6b);
+  color: #fff;
+  border: none;
+}
+
+/* ---------- 代码块 ---------- */
+
+figure.highlight,
+.highlight pre,
+pre {
+  border-radius: 10px;
+}
+
+/* ---------- 页脚 ---------- */
+
+.footer-quote {
+  margin-bottom: 6px;
+  font-size: 14px;
+  opacity: 0.78;
+  font-style: italic;
+}
+
+/* ---------- 暗色模式微调 ---------- */
+
+[data-theme='dark'] #recent-posts .recent-post-item {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+[data-theme='dark'] #recent-posts .recent-post-item:hover {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+[data-theme='dark'] ::selection {
+  background: rgba(255, 126, 95, 0.45);
+}
